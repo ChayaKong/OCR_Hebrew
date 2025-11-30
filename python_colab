@@ -1,0 +1,20 @@
+# Install dependencies
+!apt-get update
+!apt-get install -y tesseract-ocr tesseract-ocr-heb poppler-utils
+!pip install pytesseract pdf2image
+
+# Imports
+from pdf2image import convert_from_path
+import pytesseract
+
+# Upload PDF
+from google.colab import files
+uploaded = files.upload()
+pdf_path = list(uploaded.keys())[0]
+
+# Convert PDF pages to images
+pages = convert_from_path(pdf_path, dpi=300)
+
+# OCR first page as test
+text = pytesseract.image_to_string(pages[0], lang='heb')
+print(text)
